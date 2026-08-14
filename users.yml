@@ -1,0 +1,34 @@
+---
+- name: Manage Users and Groups
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Create devops user
+      user:
+        name: devops
+        state: present
+        shell: /bin/bash
+    - name: Create devops group
+      group:
+        name: devops
+        state: present
+    - name: Create devops user
+      user:
+        name: devops
+        state: present
+        shell: /bin/bash
+        groups: devops
+        append: yes
+    - name: Add SSH key for devops user
+      authorized_key:
+        user: devops
+        state: present
+        key: "{{ lookup('file', '~/.ssh/devops_key.pub') }}"
+
+# ansible-playbook -i inventory users.yml
+# ansible webservers -i inventory -m command -a "id devops"
+# ansible webservers -i inventory -m command -a "cat /home/devops/.ssh/authorized_keys" --become
+
+# ssh-keygen -t ed25519 -f ~/.ssh/devops_key
+# ls -l ~/.ssh/devops_key*
