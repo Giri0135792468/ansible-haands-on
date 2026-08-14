@@ -1,0 +1,17 @@
+[local]
+control ansible_connection=local
+
+[webservers]
+web1 ansible_host=18.60.251.178 ansible_user=ubuntu ansible_ssh_private_key_file=/home/ubuntu/.ssh/second-key.pem
+
+
+# ansible web1 -i inventory -m command -a "hostname"
+# ansible all -i inventory -m command -a "hostname"
+# ansible web1 -i inventory -m ping
+
+# Nginx installation
+# ansible web1 -i inventory -m apt -a "update_cache=yes" --become
+# ansible web1 -i inventory -m apt -a "name=nginx state=present" --become
+# ansible web1 -i inventory -m command -a "nginx -v"
+# ansible web1 -i inventory -m service -a "name=nginx state=started" --become
+# ansible web1 -i inventory -m command -a "systemctl is-active nginx"
