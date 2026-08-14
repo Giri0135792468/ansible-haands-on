@@ -3,15 +3,16 @@ control ansible_connection=local
 
 [webservers]
 web1 ansible_host=18.60.251.178 ansible_user=ubuntu ansible_ssh_private_key_file=/home/ubuntu/.ssh/second-key.pem
+web2 ansible_host=40.192.117.246 ansible_user=ubuntu ansible_ssh_private_key_file=/home/ubuntu/.ssh/ansible-host-2.pem
 
 
+# CONNECTION CHECKING
 # ansible web1 -i inventory -m command -a "hostname"
 # ansible all -i inventory -m command -a "hostname"
 # ansible web1 -i inventory -m ping
 
-# Nginx installation
-# ansible web1 -i inventory -m apt -a "update_cache=yes" --become
-# ansible web1 -i inventory -m apt -a "name=nginx state=present" --become
-# ansible web1 -i inventory -m command -a "nginx -v"
-# ansible web1 -i inventory -m service -a "name=nginx state=started" --become
-# ansible web1 -i inventory -m command -a "systemctl is-active nginx"
+
+# ansible webservers -i inventory -m ping
+# ansible webservers -i inventory -m apt -a "name=nginx state=present update_cache=yes" --become
+# ansible webservers -i inventory -m service -a "name=nginx state=started enabled=yes" --become
+# ansible webservers -i inventory -m copy -a 'content="<h1>Hello from Ansible - Web Server</h1>" dest=/var/www/html/index.html' --become
